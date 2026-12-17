@@ -1,6 +1,6 @@
 
 
-export default function GameBoard({ onSelectSquare, board }) {
+export default function GameBoard({ onSelectSquare, board, disabled = false }) {
 
     return (
         <ol id="game-board">
@@ -11,7 +11,7 @@ export default function GameBoard({ onSelectSquare, board }) {
                             <li key={colIndex}>
                                 <button
                                     onClick={() => onSelectSquare(rowIndex, colIndex)}
-                                    disabled={playerSymbol !== null}
+                                    disabled={playerSymbol !== null || disabled}
                                 >
                                     {playerSymbol}
                                 </button></li>))}

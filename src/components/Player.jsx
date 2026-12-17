@@ -2,7 +2,7 @@
 // menually
 import { useState } from "react";
 
-export default function Player({ initialName, symbol, isActive, onChangeName }) {
+export default function Player({ initialName, symbol, isActive, onChangeName, isEditable = true }) {
     const [isEditing, setIsEditing] = useState(false);
     const [playerName, setPlayerName] = useState(initialName);
     function handleEditClick() {
@@ -16,13 +16,12 @@ export default function Player({ initialName, symbol, isActive, onChangeName }) 
     }
 
     function handleChange(event) {
-        console.log(event);
         setPlayerName(event.target.value);
     }
 
     let editablePlayerName = <span className="player-name">{playerName}</span>;
 
-    if (isEditing) {
+    if (isEditing && isEditable) {
         editablePlayerName = (
             <input type="text" required value={playerName} onChange={handleChange} />);
     }
@@ -34,7 +33,9 @@ export default function Player({ initialName, symbol, isActive, onChangeName }) 
                 {editablePlayerName}
                 <span className="player-symbol">{symbol}</span>
             </span>
-            <button onClick={handleEditClick}>{isEditing ? "save" : "Edit"}</button>
+            {isEditable && (
+                <button onClick={handleEditClick}>{isEditing ? "save" : "Edit"}</button>
+            )}
         </li>
 
 
