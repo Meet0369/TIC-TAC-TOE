@@ -356,3 +356,119 @@ ol {
     transform: scale(1);
   }
 }
+
+@media (max-width: 768px) {
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
+
+  header img {
+    width: 5.5rem;
+    margin: 1.5rem auto 0.5rem auto;
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    margin: 0 auto 1.5rem auto;
+  }
+
+  #game-container {
+    width: calc(100% - 1.5rem);
+    margin: 1rem auto;
+    padding: 1.25rem 1rem;
+  }
+
+  #players {
+    gap: 1rem;
+  }
+
+  .player-name,
+  .player input {
+    width: 8rem;
+  }
+}
+
+@media (max-width: 600px) {
+  header img {
+    width: 4.5rem;
+    margin: 1rem auto 0.5rem auto;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin: 0 auto 1rem auto;
+  }
+
+  #game-container {
+    padding: 1rem 0.75rem;
+  }
+
+  #players {
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.25rem 0 1.25rem 0;
+  }
+
+  #players li {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .player {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .player-name,
+  .player input {
+    width: 100%;
+    max-width: 11rem;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  #game-board {
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+  }
+
+  #game-board ol {
+    gap: 0.75rem;
+    flex-wrap: nowrap;
+  }
+
+  #game-board button {
+    width: clamp(4.25rem, 22vw, 7rem);
+    height: clamp(4.25rem, 22vw, 7rem);
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    padding: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #game-over {
+    padding: 1rem;
+  }
+
+  #game-over h2 {
+    font-size: 2.5rem;
+  }
+
+  #game-over p {
+    font-size: 1.25rem;
+  }
+
+  #game-over button {
+    font-size: 1.15rem;
+  }
+
+  #log {
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+}
